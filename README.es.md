@@ -66,7 +66,7 @@ python3 -m enginebridge --state .state/demo.sqlite block --pool codex-principal
 python3 -m enginebridge --state .state/demo.sqlite unblock --pool codex-principal
 ```
 
-Suspender una cuenta impide nuevas admisiones en EngineBridge, incluso en trabajos ya resueltos. Quitar el bloqueo manual mantiene cualquier suspensión temporal por cuota. El estado predeterminado se guarda en `~/.local/state/enginebridge/state.sqlite`; todos los consumidores de la misma máquina deben compartir esta ruta y la configuración. No pongas este SQLite en una red.
+Suspender una cuenta impide nuevas admisiones en EngineBridge, incluso en trabajos ya resueltos. Quitar el bloqueo manual mantiene cualquier suspensión temporal por cuota. El estado predeterminado se guarda en `~/.local/state/arckhe-enginebridge/state.sqlite`; todos los consumidores de la misma máquina deben compartir esta ruta y la configuración. No pongas este SQLite en una red.
 
 ## Ejecutar un texto con la suscripción
 

@@ -28,7 +28,7 @@ def env_file(path):
 class Bridge:
     def __init__(self, config, state=None):
         self.config_path = Path(config).expanduser().resolve()
-        self.state_path = Path(state or os.environ.get('ENGINEBRIDGE_STATE', '~/.local/state/enginebridge/state.sqlite')).expanduser()
+        self.state_path = Path(state or os.environ.get('ENGINEBRIDGE_STATE', '~/.local/state/arckhe-enginebridge/state.sqlite')).expanduser()
 
     def load(self):
         try:

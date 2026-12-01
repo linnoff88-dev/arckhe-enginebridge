@@ -1,8 +1,8 @@
 # EngineBridge
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -70,7 +70,7 @@ python3 -m enginebridge --state .state/demo.sqlite block --pool codex-principal
 python3 -m enginebridge --state .state/demo.sqlite unblock --pool codex-principal
 ```
 
-Suspender uma conta impede novas admissêÂµes no EngineBridge, inclusive em trabalhos jêÂ¡ resolvidos. Retirar o bloqueio manual preserva eventual suspensêÂ£o temporêÂ¡ria por cota. O estado padrêÂ£o fica em `~/.local/state/enginebridge/state.sqlite`; todos os consumidores da mesma mêÂ¡quina devem compartilhar esse caminho e a configuraêÂ§êÂ£o. NêÂ£o coloque esse SQLite em rede.
+Suspender uma conta impede novas admissêÂµes no EngineBridge, inclusive em trabalhos jêÂ¡ resolvidos. Retirar o bloqueio manual preserva eventual suspensêÂ£o temporêÂ¡ria por cota. O estado padrêÂ£o fica em `~/.local/state/arckhe-enginebridge/state.sqlite`; todos os consumidores da mesma mêÂ¡quina devem compartilhar esse caminho e a configuraêÂ§êÂ£o. NêÂ£o coloque esse SQLite em rede.
 
 ## Executar um texto pela assinatura
 
@@ -104,6 +104,6 @@ python3 -m enginebridge --version
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>

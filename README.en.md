@@ -64,7 +64,7 @@ python3 -m enginebridge --state .state/demo.sqlite block --pool codex-principal
 python3 -m enginebridge --state .state/demo.sqlite unblock --pool codex-principal
 ```
 
-Suspending an account prevents new admissions in EngineBridge, including for jobs that have already been resolved. Manually removing the block preserves any temporary quota suspension. By default, state is stored in `~/.local/state/enginebridge/state.sqlite`; all consumers on the same machine must share this path and configuration. Do not put this SQLite database on a network drive.
+Suspending an account prevents new admissions in EngineBridge, including for jobs that have already been resolved. Manually removing the block preserves any temporary quota suspension. By default, state is stored in `~/.local/state/arckhe-enginebridge/state.sqlite`; all consumers on the same machine must share this path and configuration. Do not put this SQLite database on a network drive.
 
 ## Run text through your subscription
 
