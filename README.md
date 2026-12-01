@@ -1,27 +1,21 @@
 # EngineBridge
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+[![EngineBridge](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-enginebridge/guia/)
 
+**[Português](README.md) · [English](README.en.md) · [Español](README.es.md)**
 
-[![EngineBridge](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/
+## O que é
 
-**[PortuguêÂªs](README.md) êÂ· [English](README.en.md) êÂ· [EspaêÂ±ol](README.es.md)**
+Sua automação pode parar quando uma assinatura atinge a cota, mesmo tendo outra disponível. O EngineBridge é uma ferramenta local para escolher qual motor de IA atende cada etapa e usar uma alternativa declarada quando isso for permitido. Serve para quem mantém bots, scripts e rotinas com Claude Code e Codex. Você define perfis, modelos e esforço; o programa resolve a escolha sem consultar uma IA. Para executar textos, precisa de Python e dos programas autenticados pela assinatura.
 
-## O que êÂ©
+**Versão 1.2.1 — núcleo local funcional; integração com os sistemas reais ainda pendente.**
 
-Sua automaêÂ§êÂ£o pode parar quando uma assinatura atinge a cota, mesmo tendo outra disponêÂ­vel. O EngineBridge êÂ© uma ferramenta local para escolher qual motor de IA atende cada etapa e usar uma alternativa declarada quando isso for permitido. Serve para quem mantêÂ©m bots, scripts e rotinas com Claude Code e Codex. VocêÂª define perfis, modelos e esforêÂ§o; o programa resolve a escolha sem consultar uma IA. Para executar textos, precisa de Python e dos programas autenticados pela assinatura.
-
-**VersêÂ£o 1.0.0 ê¢â¬â nêÂºcleo local funcional; integraêÂ§êÂ£o com os sistemas reais ainda pendente.**
-
-[Guia completo](https://linnoff88-dev.github.io/ êÂ· [Arquitetura](docs/ARQUITETURA.md) êÂ· [Plano de adoêÂ§êÂ£o](docs/ADOCAO.md) êÂ· [ReferêÂªncias e revisêÂ£o Astra](docs/REFERENCIAS.md)
+[Guia completo](https://linnoff88-dev.github.io/arckhe-enginebridge/guia/) · [Arquitetura](docs/ARQUITETURA.md) · [Plano de adoção](docs/ADOCAO.md) · [Referências e revisão Astra](docs/REFERENCIAS.md)
 
 ## Instalar e verificar
 
 ```bash
-git clone https://github.com/linnoff88-dev/enginebridge.git
+git clone https://github.com/linnoff88-dev/arckhe-enginebridge.git
 cd enginebridge
 python3 -m venv .venv
 source .venv/bin/activate
@@ -30,7 +24,7 @@ python3 -m unittest discover -s tests -v
 python3 -m enginebridge resolve --project demonstracao --stage roteiro
 ```
 
-Requer Python 3.11+ e PyYAML 6. Os perfis de demonstraêÂ§êÂ£o usam modelos explêÂ­citos e podem ser resolvidos sem login. Os nêÂ­veis herdados usam `~/.config/ARCKHê/modelos.env`; em outra mêÂ¡quina, configure `modelos_env` e os caminhos dos executêÂ¡veis no YAML. A resoluêÂ§êÂ£o nêÂ£o verifica a existêÂªncia do modelo na assinatura.
+Requer Python 3.11+ e PyYAML 6. Os perfis de demonstração usam modelos explícitos e podem ser resolvidos sem login. Os níveis herdados usam `~/.config/arckhe/modelos.env`; em outra máquina, configure `modelos_env` e os caminhos dos executáveis no YAML. A resolução não verifica a existência do modelo na assinatura.
 
 ## Simular a troca sem consumir modelos
 
@@ -39,22 +33,58 @@ printf 'Crie um roteiro curto.' | python3 -m enginebridge --state .state/demo.sq
 python3 -m enginebridge --state .state/demo.sqlite status
 ```
 
-A simulaêÂ§êÂ£o produz uma rejeiêÂ§êÂ£o de cota no Codex, registra uma suspensêÂ£o temporêÂ¡ria no SQLite e entrega o mesmo pedido ao executor fictêÂ­cio Claude. O campo `simulado` diferencia essa saêÂ­da de uma execuêÂ§êÂ£o real. NêÂ£o altera serviêÂ§os, nêÂ£o consulta saldo e nêÂ£o chama modelos.
+A simulação produz uma rejeição de cota no Codex, registra uma suspensão temporária no SQLite e entrega o mesmo pedido ao executor fictício Claude. O campo `simulado` diferencia essa saída de uma execução real. Não altera serviços, não consulta saldo e não chama modelos.
 
-## Preparar contas em uma mêÂ¡quina nova
+## Preparar contas em uma máquina nova
 
-Instale Claude Code e Codex, autentique pela assinatura no terminal e ajuste `binario` no YAML. Nunca use uma chave de API. O campo opcional `conta_env` aponta para um arquivo de dados com `CODEX_HOME=/caminho/da/conta`; sem esse arquivo, vale a conta padrêÂ£o do Codex.
+Instale Claude Code e Codex, autentique pela assinatura no terminal e ajuste `binario` no YAML. Nunca use uma chave de API. O campo opcional `conta_env` aponta para um arquivo de dados com a pasta da conta: `CODEX_HOME=/caminho` no Codex e `CLAUDE_CONFIG_DIR=/caminho` no Claude. Sem a variável, vale a pasta padrão de cada programa. A cota segue a conta: cada pasta ganha seu próprio pool (`claude-principal:claude-linnoff88-dev`), e bloquear o pool base suspende todas as contas daquele motor.
 
 ```bash
 codex login
 claude auth login
-mkdir -p ~/.config/ARCKHê
-test -f ~/.config/ARCKHê/modelos.env || cp config/modelos.example.env ~/.config/ARCKHê/modelos.env
+mkdir -p ~/.config/arckhe
+test -f ~/.config/arckhe/modelos.env || cp config/modelos.example.env ~/.config/arckhe/modelos.env
 ```
 
-O exemplo de modelos sêÂ³ êÂ© copiado se nêÂ£o existir configuraêÂ§êÂ£o central. A etapa `demonstracao/padrao` herda o motor global e permite observar a troca com `prefer`; roteiro e crêÂ­tica continuam com perfis fixados.
+O exemplo de modelos só é copiado se não existir configuração central. A etapa `demonstracao/padrao` herda o motor global e permite observar a troca com `prefer`; roteiro e crítica continuam com perfis fixados.
 
-## PreferêÂªncia global e exceêÂ§êÂµes
+## Duas contas do Claude: ter, manter e trocar
+
+Cada assinatura do Claude Code fica numa pasta própria de login: a primeira na pasta padrão `~/.claude`, a segunda em `~/.claude-linnoff88-dev`. As duas ficam logadas ao mesmo tempo e não se misturam. O `claude-conta` escolhe qual vale por padrão; no Codex, o mesmo papel é do `codex-conta`.
+
+1. 🧠 Criar a pasta da segunda conta, com links para regras, ganchos, skills, agentes, plugins e memória: `claude-conta preparar linnoff88-dev`.
+2. 🧠 Logar pela assinatura nessa pasta, uma vez: `CLAUDE_CONFIG_DIR=~/.claude-linnoff88-dev claude auth login --claudeai --email <e-mail>`. Se o navegador não abrir, copie o link impresso, autorize com a conta certa e cole o código no próprio terminal.
+3. ⚙️ Conferir os logins e o uso de cada conta: `claude-conta` e `claude-conta uso`.
+4. 🧠 Trocar o padrão: `claude-conta linnoff88-dev` (ou `claude-conta nei` para voltar). Vale para terminais novos, timers, serviços que iniciarem depois e o EngineBridge; `--reinicia` também reinicia os serviços sempre ligados.
+5. 🧠 Usar a outra conta numa sessão só, sem mudar o padrão: `CLAUDE_CONFIG_DIR=~/.claude-linnoff88-dev claude`.
+6. ⚙️ O EngineBridge lê a escolha pelo `conta_env` do motor claude, dá a cada conta seu próprio pool de cota (`claude-principal:claude-linnoff88-dev`) e recusa trabalho resolvido na conta anterior ("Conta alterada").
+
+A barra de status mostra `cc:` e `cx:` com a conta do Claude e do Codex de cada sessão. Sessões e serviços já abertos continuam na conta antiga até reiniciar. A conta da pasta padrão é usada sem a variável `CLAUDE_CONFIG_DIR`: com ela, o Claude leria outro arquivo de estado e perderia conectores. Conectores com login próprio (MCP) pedem login de novo na pasta nova.
+
+### Login da segunda conta, uma vez só
+
+O login é feito por você, no seu terminal, porque é a autorização da assinatura. Testado em 20/11/2026 numa máquina em que o navegador não abre sozinho:
+
+1. Num terminal fora do Claude, com a janela larga para o link não quebrar, rode `CLAUDE_CONFIG_DIR=~/.claude-linnoff88-dev claude auth login --claudeai --email <e-mail-da-conta>`.
+2. O comando imprime um link `https://claude.ai/oauth/authorize?...` e fica esperando. Não feche nem aperte Enter.
+3. Copie o link inteiro e abra em qualquer navegador. Use janela privada ou o celular se o navegador já estiver logado na outra conta, e confira que a página mostra a conta certa antes de clicar em Authorize.
+4. A página mostra um código. Cole o código inteiro, inclusive a parte depois do `#`, no mesmo terminal que está esperando, e dê Enter. Colar no chat do Claude não funciona: o código só vale para aquele comando, uma vez, e expira em poucos minutos.
+5. Confira com `claude-conta`: a pasta nova deve mostrar o e-mail da segunda conta. Se aparecer "(sem login)", repita a partir do passo 1 e use o código novo.
+
+### Trocar de conta com sessões abertas (cota acabou no meio)
+
+Uma sessão aberta não troca de conta sozinha. Feche e reabra cada uma na conta nova; a conversa continua, porque as duas contas usam a mesma pasta de conversas (`~/.claude-linnoff88-dev/projects` é link para `~/.claude/projects`). Testado em 21/11/2026, com a linnoff88-dev no limite de 5 h:
+
+1. 🧠 Escolher a conta: `claude-conta nei` (ou `claude-conta linnoff88-dev`). Conferir a folga antes com `claude-conta uso`.
+2. ⚙️ Ver quais sessões estão abertas, em qual terminal e conta, e quais foram fechadas: `claude-conta sessoes` (ou `claude-conta sessoes ~/projetos/<pasta>`). Mostra o id e o último pedido de cada uma; `← esta` marca a sessão de onde o comando foi chamado.
+3. 🧠 Em cada terminal: sair com `/exit` e, na mesma pasta, rodar `unset CLAUDE_CONFIG_DIR CLAUDE_CONTA_AUTO` (só se o terminal estava na outra conta) e `claude --resume <id>`.
+4. 🧠 Conferir na barra de status: `cc:nei` (ou `cc:linnoff88-dev`).
+
+Não use `claude --continue` quando houver mais de uma sessão na mesma pasta: ele abre a conversa mais recente da pasta, que pode ser outra. Com o id, o `--resume` abre a certa; sem o id, mostra a lista para escolher.
+
+**Pendente:** o cron e outros chamadores diretos do `claude` ainda não seguem a escolha. Próximo passo: todos lerem a conta ativa, e depois o EngineBridge passar a ter conta ativa e contas secundárias, usando a secundária quando a ativa bater na cota.
+
+## Preferência global e exceções
 
 ```bash
 python3 -m enginebridge prefer claude
@@ -63,14 +93,14 @@ python3 -m enginebridge prefer codex
 python3 -m enginebridge resolve --project demonstracao --stage padrao
 ```
 
-`prefer` modifica apenas este YAML e preserva comentêÂ¡rios. Etapas com `perfil` ou `motor` explêÂ­cito permanecem fixadas; a troca global afeta as etapas sem essa escolha. Modelo e esforêÂ§o herdados continuam na fonte central existente. EsforêÂ§o nêÂ£o mede equivalêÂªncia de qualidade entre famêÂ­lias de modelos.
+`prefer` modifica apenas este YAML e preserva comentários. Etapas com `perfil` ou `motor` explícito permanecem fixadas; a troca global afeta as etapas sem essa escolha. Modelo e esforço herdados continuam na fonte central existente. Esforço não mede equivalência de qualidade entre famílias de modelos.
 
 ```bash
 python3 -m enginebridge --state .state/demo.sqlite block --pool codex-principal
 python3 -m enginebridge --state .state/demo.sqlite unblock --pool codex-principal
 ```
 
-Suspender uma conta impede novas admissêÂµes no EngineBridge, inclusive em trabalhos jêÂ¡ resolvidos. Retirar o bloqueio manual preserva eventual suspensêÂ£o temporêÂ¡ria por cota. O estado padrêÂ£o fica em `~/.local/state/arckhe-enginebridge/state.sqlite`; todos os consumidores da mesma mêÂ¡quina devem compartilhar esse caminho e a configuraêÂ§êÂ£o. NêÂ£o coloque esse SQLite em rede.
+Suspender uma conta impede novas admissões no EngineBridge, inclusive em trabalhos já resolvidos. Retirar o bloqueio manual preserva eventual suspensão temporária por cota. O estado padrão fica em `~/.local/state/arckhe-enginebridge/state.sqlite`; todos os consumidores da mesma máquina devem compartilhar esse caminho e a configuração. Não coloque esse SQLite em rede.
 
 ## Executar um texto pela assinatura
 
@@ -78,18 +108,18 @@ Suspender uma conta impede novas admissêÂµes no EngineBridge, inclusive em 
 printf 'Responda com uma frase sobre perfis por etapa.' | python3 -m enginebridge run --project demonstracao --stage roteiro
 ```
 
-Este comando consome a assinatura escolhida. Usa Claude Code ou Codex em diretêÂ³rio temporêÂ¡rio, sem MCP pessoal, sem shell habilitado e sem sessêÂ£o nativa compartilhada. As credenciais de API sêÂ£o removidas do ambiente. NêÂ£o executa workflows de agente, publicaêÂ§êÂ£o, imagens ou traduêÂ§êÂ£o. Os binêÂ¡rios precisam aceitar os argumentos documentados pelo adaptador; os testes locais usam executêÂ¡veis fictêÂ­cios, sem comprovar login ou funcionamento real de ambos os CLIs.
+Este comando consome a assinatura escolhida. Usa Claude Code ou Codex em diretório temporário, sem MCP pessoal, sem shell habilitado e sem sessão nativa compartilhada. As credenciais de API são removidas do ambiente. Não executa workflows de agente, publicação, imagens ou tradução. Os binários precisam aceitar os argumentos documentados pelo adaptador; os testes locais usam executáveis fictícios, sem comprovar login ou funcionamento real de ambos os CLIs.
 
 ## Contrato de continuidade
 
-- SeleêÂ§êÂ£o por chamada, etapa, projeto e preferêÂªncia global, sempre sujeita êÂ s permissêÂµes e êÂ s etapas fixadas.
-- Alternativa explêÂ­cita em etapas fixadas; em etapas livres, alternativas do projeto ou globais.
-- Cota compartilhada por conta (`quota_pool`), independente do nome do modelo; uma execuêÂ§êÂ£o simultêÂ¢nea por pool neste nêÂºcleo.
-- RejeiêÂ§êÂ£o estruturada de cota, sem resposta parcial nem ferramentas, permite tentar a alternativa e persistir a suspensêÂ£o temporêÂ¡ria.
-- Erro local, timeout, mensagem de erro apenas em prosa ou resultado recusado pelo validador interrompem o trabalho, sem repetiêÂ§êÂ£o automêÂ¡tica.
-- Cada trabalho guarda uma cêÂ³pia resolvida dos modelos; bloqueios urgentes e mudanêÂ§a da conta sêÂ£o conferidos antes de cada tentativa.
+- Seleção por chamada, etapa, projeto e preferência global, sempre sujeita às permissões e às etapas fixadas.
+- Alternativa explícita em etapas fixadas; em etapas livres, alternativas do projeto ou globais.
+- Cota compartilhada por conta (`quota_pool`), independente do nome do modelo; uma execução simultânea por pool neste núcleo.
+- Rejeição estruturada de cota, sem resposta parcial nem ferramentas, permite tentar a alternativa e persistir a suspensão temporária.
+- Erro local, timeout, mensagem de erro apenas em prosa ou resultado recusado pelo validador interrompem o trabalho, sem repetição automática.
+- Cada trabalho guarda uma cópia resolvida dos modelos; bloqueios urgentes e mudança da conta são conferidos antes de cada tentativa.
 
-HêÂ¡ exemplos de consumo Python e CLI em `examples/`. NêÂ£o hêÂ¡ integraêÂ§êÂ£o ativada com OpenPCBotV3, Refazvideo ou crons. OpenRouter aparece desabilitado como extensêÂ£o futura; nêÂ£o existe adaptador de API nesta versêÂ£o, mesmo que alguêÂ©m altere `habilitado` no YAML.
+Há exemplos de consumo Python e CLI em `examples/`. Não há integração ativada com OpenPCBotV3, Refazvideo ou crons. OpenRouter aparece desabilitado como extensão futura; não existe adaptador de API nesta versão, mesmo que alguém altere `habilitado` no YAML.
 
 ## Desenvolvimento
 
@@ -99,11 +129,4 @@ python3 -m unittest discover -s tests -v
 python3 -m enginebridge --version
 ```
 
-[LicenêÂ§a MIT](LICENSE). O desenho reaproveita as referêÂªncias de provedores independentes do WiFi e a crêÂ­tica do Astra, preservadas em `docs/`.
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+[Licença MIT](LICENSE). O desenho reaproveita as referências de provedores independentes do WiFi e a crítica do Astra, preservadas em `docs/`.

@@ -4,7 +4,7 @@ import html,json,re
 p=Path(__file__).resolve().parents[1]
 css=(p/'scripts/guia-template.html').read_text().split('<style>')[1].split('</style>')[0]
 css+='\n.grid>*{min-width:0} h1,h2,h3{overflow-wrap:anywhere} .techhead{padding:42px 0;background:var(--bg2);border-top:2px solid var(--amb)} .techzone{background:var(--bg2)} .wideimg{width:100%;display:block;border-radius:14px;margin-top:24px} a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:4px} body.light nav{background:rgba(246,247,249,.96)} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}\n'
-install='''git clone https://github.com/linnoff88-dev/enginebridge.git
+install='''git clone https://github.com/linnoff88-dev/arckhe-enginebridge.git
 cd enginebridge
 python3 -m venv .venv
 source .venv/bin/activate
@@ -47,9 +47,9 @@ for lang in ['pt','en','es']:
  def section(id,title,text,extra=''):
   return f'<section id="{id}"><div class="wrap"><h2>{e(title)}</h2><p class="sub">{e(text)}</p>{extra}</div></section>'
  def pre(code):return '<pre><code>'+e(code)+'</code></pre>'
- repo='https://github.com/linnoff88-dev/enginebridge'
- alternates=''.join(f'<link rel="alternate" hreflang="{l if l!="pt" else "pt-BR"}" href="https://linnoff88-dev.github.io/ if l!="pt" else ""}">' for l in ['pt','en','es'])
- out=f'''<!doctype html><html lang="{'pt-BR' if lang=='pt' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EngineBridge — {e(d['tagline'])}</title><meta name="description" content="{e(d['portal_description'])}">{alternates}<link rel="canonical" href="https://linnoff88-dev.github.io/ if lang!='pt' else ''}"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><style>{css}</style></head><body>
+ repo='https://github.com/linnoff88-dev/arckhe-enginebridge'
+ alternates=''.join(f'<link rel="alternate" hreflang="{l if l!="pt" else "pt-BR"}" href="https://linnoff88-dev.github.io/arckhe-enginebridge/ if l!="pt" else ""}">' for l in ['pt','en','es'])
+ out=f'''<!doctype html><html lang="{'pt-BR' if lang=='pt' else lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EngineBridge — {e(d['tagline'])}</title><meta name="description" content="{e(d['portal_description'])}">{alternates}<link rel="canonical" href="https://linnoff88-dev.github.io/arckhe-enginebridge/ if lang!='pt' else ''}"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><style>{css}</style></head><body>
 <nav><div class="wrap"><a class="brand" href="#top">EngineBridge</a><span class="sep">|</span><span class="clubpro"><a class="ARCKHÉ" href="https://ARCKHÉ AI">ARCKHÉ AI</a><span class="sep">-</span><a class="pro" href="https://ARCKHÉ.pro">PRO</a></span><div class="links"><a class="sec" href="#fluxo">{e(d['understand'])}</a><a class="sec" href="#tecnico">{e(d['technical'])}</a><span class="lang">{languages}</span><button class="tgl" id="themeToggle" aria-label="{e(d['theme'])}">☀️</button><a class="btn" href="{repo}">GitHub</a></div></div></nav>
 <header class="hero" id="top"><div class="glow"></div><div class="wrap"><div><h1>{e(d['hero'])}</h1><p class="lead">{e(d['lead'])}</p><div class="cta"><a class="btn" href="#fluxo">{e(d['understand'])}</a><a class="btn ghost" href="{repo}">{e(d['github'])}</a></div><p class="mut">{e(d['status'])}</p></div><figure><img src="{prefix}assets/banner{suffix}.jpg" alt="EngineBridge — {e(d['tagline'])}" width="1400" height="788"></figure></div></header>
 <section id="resumo" class="resumo"><div class="wrap"><h2>{e(d['summary_title'])}</h2><p>{e(d['summary'])}</p><img class="wideimg" src="{prefix}assets/banner-grade{suffix}.jpg" alt="{e(d['mechanism'])}" width="1400" height="788" loading="lazy"></div></section>

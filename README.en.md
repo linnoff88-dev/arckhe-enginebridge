@@ -1,6 +1,6 @@
 # EngineBridge
 
-[![EngineBridge](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/
+[![EngineBridge](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-enginebridge/
 
 **[Português](README.md) · [English](README.en.md) · [Español](README.es.md)**
 
@@ -10,12 +10,12 @@ Your automation can stop when a subscription reaches its quota, even if another 
 
 **Version 1.0.0 — functional local core; integration with real systems is still pending.**
 
-[Complete guide](https://linnoff88-dev.github.io/ · [Architecture](docs/ARQUITETURA.md) (Portuguese) · [Adoption plan](docs/ADOCAO.md) (Portuguese) · [References and Astra review](docs/REFERENCIAS.md) (Portuguese)
+[Complete guide](https://linnoff88-dev.github.io/arckhe-enginebridge/ · [Architecture](docs/ARQUITETURA.md) (Portuguese) · [Adoption plan](docs/ADOCAO.md) (Portuguese) · [References and Astra review](docs/REFERENCIAS.md) (Portuguese)
 
 ## Install and verify
 
 ```bash
-git clone https://github.com/linnoff88-dev/enginebridge.git
+git clone https://github.com/linnoff88-dev/arckhe-enginebridge.git
 cd enginebridge
 python3 -m venv .venv
 source .venv/bin/activate
