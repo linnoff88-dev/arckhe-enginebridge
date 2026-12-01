@@ -1,6 +1,6 @@
 # EngineBridge
 
-[![EngineBridge](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-enginebridge/guia/)
+[![EngineBridge](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-enginebridge/guia/index.html)
 
 **[Português](README.md) · [English](README.en.md) · [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ Sua automação pode parar quando uma assinatura atinge a cota, mesmo tendo outr
 
 **Versão 1.2.1 — núcleo local funcional; integração com os sistemas reais ainda pendente.**
 
-[Guia completo](https://linnoff88-dev.github.io/arckhe-enginebridge/guia/) · [Arquitetura](docs/ARQUITETURA.md) · [Plano de adoção](docs/ADOCAO.md) · [Referências e revisão Astra](docs/REFERENCIAS.md)
+[Guia completo](https://linnoff88-dev.github.io/arckhe-enginebridge/guia/index.html) · [Arquitetura](docs/ARQUITETURA.md) · [Plano de adoção](docs/ADOCAO.md) · [Referências e revisão Astra](docs/REFERENCIAS.md)
 
 ## Instalar e verificar
 
