@@ -1,6 +1,6 @@
 # EngineBridge
 
-[![EngineBridge](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-enginebridge/
+[![EngineBridge](https://linnoff88-dev.github.io/arckhe-enginebridge/guia/)](https://linnoff88-dev.github.io/arckhe-enginebridge/
 
 **[Português](README.md) · [English](README.en.md) · [Español](README.es.md)**
 
